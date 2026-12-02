@@ -3,41 +3,196 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#132b32">
-<title>数学冲刺赛</title>
+<meta name="theme-color" content="#fff2f4">
+<title>动物花园跑跑赛</title>
 <style>
-:root{color-scheme:light;--ink:#132b32;--paper:#f4f2e9;--track:#21434a;--mint:#d8f479;--red:#b9382b;--blue:#245bb3}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,"PingFang SC",sans-serif}
-header{background:var(--ink);color:white;padding:14px max(18px,env(safe-area-inset-left))}
-.bar,main{max-width:1080px;margin:auto}.bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
-h1,h2,p{margin:0}h1{font-size:clamp(24px,4vw,38px);letter-spacing:.06em}header p{font-size:14px;color:#dce4dc;margin-top:3px}
-button,select{font:inherit;touch-action:manipulation}button{cursor:pointer;border:0}button:focus-visible,select:focus-visible{outline:3px solid #df8011;outline-offset:3px}
-.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.controls button,.controls select{border-radius:8px;padding:9px 12px;min-height:42px;font-weight:700}.controls select{background:#edf2e8;color:var(--ink)}#start{background:var(--mint);color:var(--ink)}
-main{padding:14px 16px 16px}.track{border-radius:18px;background:var(--track);color:white;padding:12px 16px 10px;background-image:radial-gradient(#ffffff20 1px,transparent 1px);background-size:8px 8px}
-.track-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.clock{color:var(--mint);font:700 23px ui-monospace,monospace;font-variant-numeric:tabular-nums}.track h2{font-size:17px}
-.ruler,.lanes{margin-inline:29px}.ruler{display:flex;justify-content:space-between;color:#e0e9e4;font:600 12px ui-monospace,monospace;margin-top:7px}.lanes{position:relative;margin-top:4px;border-block:1px solid #ffffff65}
-.lane{height:53px;position:relative;background-image:linear-gradient(90deg,#ffffff26 1px,transparent 1px);background-size:10% 100%}.lane+.lane{border-top:1px solid #ffffff65}
-.finish{position:absolute;left:100%;top:0;bottom:0;width:12px;background:repeating-conic-gradient(#fff 0% 25%,#132b32 0% 50%) 0 0/12px 12px}
-.runner{position:absolute;z-index:1;left:var(--position,0%);top:3px;transform:translateX(-50%);transition:left .46s ease-out;display:grid;justify-items:center;min-width:37px;white-space:nowrap}.runner-icon{display:grid;place-items:center;width:30px;height:30px;border:2px solid var(--team);border-radius:50%;background:#fff;font-size:20px;line-height:1}.runner.champion .runner-icon{background:var(--mint);outline:2px solid var(--mint)}.runner.red .runner-icon{filter:drop-shadow(0 0 4px #ff8777)}.runner.blue .runner-icon{filter:drop-shadow(0 0 4px #8ebaff)}
-.runner-label{background:var(--team);border-radius:5px;font-size:12px;padding:1px 4px;font-variant-numeric:tabular-nums}.red{--team:var(--red);--tint:#fff0ea}.blue{--team:var(--blue);--tint:#edf4ff}
-#status{min-height:24px;text-align:center;color:#f4f9f1;font-weight:700;margin-top:6px}#status.won{color:var(--mint)}
-.teams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
-.team{background:var(--tint);border:1px solid color-mix(in srgb,var(--team) 33%,white);border-top:5px solid var(--team);border-radius:15px;padding:10px 12px;color:var(--ink);min-width:0}
-.team-head{display:flex;align-items:center;justify-content:space-between;gap:6px}.team-identity{display:flex;align-items:center;gap:6px;min-width:0}.avatar-select{width:clamp(72px,13vw,108px);min-height:44px;padding:0 3px;border:1px solid var(--team);border-radius:8px;background:#fff;color:var(--ink);font-size:14px}.avatar-select:disabled{opacity:1}.team h2{white-space:nowrap;font-size:18px;color:var(--team)}.score{font-size:14px;font-weight:700;color:var(--team);font-variant-numeric:tabular-nums}
-.equation{display:flex;justify-content:center;align-items:center;gap:.25em;font-size:clamp(20px,4.5vw,47px);font-weight:800;line-height:1.13;white-space:nowrap;margin-top:5px;font-variant-numeric:tabular-nums}
-.answer{display:grid;place-items:center;min-width:1.75em;min-height:1.12em;border:2px solid var(--team);border-radius:9px;background:#fff;color:var(--team);padding-inline:.08em}
-.feedback{height:23px;text-align:center;font-size:14px;color:var(--team);font-weight:700;padding-top:2px}
-.pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
-.pad button{min-height:44px;background:white;color:var(--ink);border-radius:8px;box-shadow:0 2px 0 #132b322b;font-size:20px;font-weight:750;padding:0 2px;user-select:none;-webkit-user-select:none}.pad button:active{transform:translateY(2px);box-shadow:none}.pad .action{font-size:15px}.pad .submit{background:var(--team);color:white}.pad button:disabled{opacity:.46;cursor:default}
-@media(max-width:520px){main{padding-inline:8px}.bar{align-items:flex-start}.controls button,.controls select{padding-inline:6px;font-size:14px}.team{padding-inline:6px}.teams{gap:7px}.track{padding-inline:8px}.runner-label{font-size:11px}header p{max-width:17ch}.bar{flex-wrap:wrap}.controls{justify-content:flex-start}.team h2,.score{font-size:13px}.team-head,.team-identity{gap:4px}}
-@media(max-height:680px) and (orientation:landscape){header{padding-block:7px}h1{font-size:24px}header p{display:none}main{padding-top:7px}.track{padding-block:6px}.lane{height:43px}.runner{top:0}.runner-icon{width:25px;height:25px;font-size:17px}.teams{margin-top:7px}.team{padding-block:5px}.equation{font-size:clamp(23px,5vh,38px);margin-top:0}.feedback{height:18px;padding:0}.pad button{min-height:38px}.pad{gap:4px}}
-@media(prefers-reduced-motion:reduce){.runner{transition:none}.pad button:active{transform:none}}
+:root {
+  color-scheme: light;
+  --ink: #39274e;
+  --pink: #a22c66;
+  --blue: #2851a4;
+  font-family: ui-rounded, "Arial Rounded MT Bold", "PingFang SC", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  background: radial-gradient(circle at 15% 12%, #fff5bc 0%, transparent 29%),
+              radial-gradient(circle at 91% 32%, #e4dbff 0%, transparent 38%), #fff2f4;
+}
+h1, h2, p { margin: 0; }
+button, select { font: inherit; touch-action: manipulation; }
+button { cursor: pointer; border: 0; }
+button:focus-visible, select:focus-visible { outline: 3px solid #6d32bf; outline-offset: 3px; }
+header { padding: 15px 16px 0; }
+.bar, main { max-width: 1050px; margin: auto; }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+h1 { font-size: clamp(25px, 4.4vw, 42px); line-height: 1.12; font-weight: 900; }
+header p { margin-top: 5px; font-size: 14px; font-weight: 650; }
+.controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.controls button, .controls select {
+  min-height: 44px; padding: 7px 12px; border: 2px solid #fff; border-radius: 100px;
+  color: var(--ink); background: #fff; box-shadow: 0 3px 0 #e3cce6; font-weight: 750;
+}
+.controls #start { color: #542539; background: #ffd476; border-color: #fff4bc; box-shadow: 0 3px 0 #d79a52; }
+main { padding: 14px 16px 18px; }
+.track {
+  position: relative; overflow: hidden; isolation: isolate;
+  background: linear-gradient(#d8f4ff 0 32%, #d9f5ce 32% 100%);
+  border: 3px solid white; border-radius: 28px; padding: 10px 16px 6px;
+  box-shadow: 0 5px 0 #add39f;
+}
+.track-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.track h2 { font-size: 17px; }
+.clock {
+  padding: 3px 10px; border-radius: 100px; background: white;
+  color: #58437c; font: 800 19px ui-monospace, monospace; font-variant-numeric: tabular-nums;
+}
+.ruler, .lanes { margin-inline: 30px; }
+.ruler { display: flex; justify-content: space-between; margin-top: 5px; color: #456049; font: 700 12px ui-monospace, monospace; }
+.ruler-stop {
+  display: inline-flex; align-items: center; gap: 4px; padding: 3px 6px; border-radius: 100px;
+  background: #fff; color: var(--ink); font: 800 13px/1.2 ui-rounded, system-ui, sans-serif;
+  white-space: nowrap;
+}
+.ruler { align-items: center; }
+.lanes { position: relative; margin-top: 3px; border: 2px dashed #fff; border-inline: 0; }
+.lane { height: 62px; position: relative; background: linear-gradient(90deg, #ffffff75 1px, transparent 1px) 0 0/10% 100%, #ffd6e5; }
+.lane + .lane { border-top: 2px dashed #fff; background-color: #d5ddff; }
+.start-line { position: absolute; z-index: 1; left: 0; top: 0; bottom: 0; width: 3px; background: #a64a71; }
+.finish { position: absolute; z-index: 1; left: 100%; top: 0; bottom: 0; width: 12px; background: repeating-conic-gradient(#fff 0% 25%, #6a5091 0% 50%) 0 0/12px 12px; }
+.red { --team: var(--pink); --tint: #ffe4ef; --key-shadow: #edb5ce; }
+.blue { --team: var(--blue); --tint: #e4eaff; --key-shadow: #bcc9f2; }
+.runner {
+  position: absolute; z-index: 2; left: var(--position, 0%); bottom: 2px;
+  transform: translateX(-50%); transition: left .45s cubic-bezier(.23,.64,.36,1);
+  display: grid; justify-items: center; min-width: 38px; white-space: nowrap;
+}
+.runner-body { position: relative; margin-bottom: 3px; }
+.runner-body::before, .runner-body::after {
+  content: ""; position: absolute; bottom: -3px; width: 13px; height: 8px;
+  background: var(--team); border: 1px solid white; border-radius: 8px;
+}
+.runner-body::before { left: 4px; }
+.runner-body::after { right: 4px; }
+.runner-icon {
+  position: relative; z-index: 1; display: grid; place-items: center; width: 41px; height: 38px;
+  border: 2px solid white; border-radius: 48% 48% 44% 44%; background: var(--tint); font-size: 26px; line-height: 1;
+  box-shadow: 0 2px 0 var(--key-shadow);
+}
+.runner-label { border-radius: 100px; background: var(--team); color: #fff; font-size: 11px; padding: 1px 6px; white-space: nowrap; }
+.runner.moving .runner-body { animation: hop .44s ease-out; }
+.runner.moving .runner-body::before { animation: feet .15s ease-in-out 3 alternate; }
+.runner.moving .runner-body::after { animation: feet .15s ease-in-out 3 alternate-reverse; }
+.runner.champion .runner-icon { background: #ffe38a; outline: 2px solid #c86e26; }
+.runner.champion .runner-label { background: #75431e; }
+.runner.retrying .runner-body { animation: puzzled .55s ease-out; }
+.runner.retrying::after {
+  content: "?"; position: absolute; top: -6px; right: -13px; z-index: 2;
+  display: grid; place-items: center; width: 20px; height: 20px;
+  border-radius: 50%; background: #ffe6a0; color: #634117; font-size: 14px; font-weight: 900;
+}
+@keyframes puzzled {
+  25% { transform: rotate(-15deg); }
+  60% { transform: rotate(12deg); }
+}
+@keyframes hop {
+  0%, 53%, 100% { transform: translateY(0) rotate(0); }
+  24%, 76% { transform: translateY(-9px) rotate(10deg); }
+}
+@keyframes feet { from { transform: translateX(-4px) rotate(-25deg); } to { transform: translateX(4px) rotate(25deg); } }
+#status { position: relative; z-index: 3; min-height: 24px; text-align: center; font-weight: 800; margin-top: 5px; }
+#status.won { color: #722943; }
+.confetti { position: absolute; z-index: 2; pointer-events: none; inset: 0; overflow: hidden; }
+.confetti i {
+  position: absolute; left: var(--x); top: 0; opacity: 0; width: 9px; height: 13px;
+  background: var(--color); border-radius: 2px;
+}
+.track.celebrating .confetti i { animation: sprinkle 1.35s var(--delay) ease-out both; }
+@keyframes sprinkle {
+  0% { opacity: 0; transform: translateY(-16px) rotate(0); }
+  14%, 80% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--drift), 190px) rotate(350deg); }
+}
+.teams { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; margin-top: 14px; }
+.team {
+  min-width: 0; padding: 9px 12px 12px; border: 3px solid white; border-radius: 23px;
+  background: var(--tint); box-shadow: 0 5px 0 var(--key-shadow);
+}
+.team-head, .team-identity { display: flex; align-items: center; gap: 7px; min-width: 0; }
+.team-head { justify-content: space-between; }
+.team h2 { font-size: 18px; color: var(--team); white-space: nowrap; }
+.avatar-select {
+  width: clamp(77px, 15vw, 115px); min-height: 44px; padding: 0 5px; border: 1px solid var(--key-shadow); border-radius: 12px;
+  background: white; color: var(--ink); font-size: 14px; font-weight: 700;
+}
+.avatar-select:disabled { opacity: 1; }
+.score { color: var(--team); font-variant-numeric: tabular-nums; font-size: 14px; font-weight: 800; text-align: right; }
+.equation {
+  display: flex; justify-content: center; align-items: center; gap: .24em; white-space: nowrap;
+  font-size: clamp(20px, 4.5vw, 47px); font-weight: 900; line-height: 1.15; margin-top: 4px; font-variant-numeric: tabular-nums;
+}
+.answer {
+  display: grid; place-items: center; min-width: 1.7em; min-height: 1.16em; padding-inline: .08em;
+  border: 2px dashed var(--team); border-radius: 12px; background: white; color: var(--team);
+}
+.answer.retrying { background: #fff0cc; border-color: #a35313; animation: wiggle .36s ease-in-out; }
+@keyframes wiggle {
+  20%, 60% { transform: translateX(-4px); }
+  40%, 80% { transform: translateX(4px); }
+}
+.feedback { height: 25px; text-align: center; font-size: 14px; color: var(--team); font-weight: 800; padding-top: 2px; }
+.pad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+.pad button {
+  min-height: 49px; padding: 0 2px; border-radius: 13px; background: #fff; color: var(--ink);
+  box-shadow: 0 3px 0 var(--key-shadow); font-size: 23px; font-weight: 850; user-select: none; -webkit-user-select: none;
+}
+.pad button:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--key-shadow); }
+.pad .action { font-size: 15px; }
+.pad .submit { background: var(--team); color: white; }
+.pad button:disabled { opacity: .65; cursor: default; }
+@media (max-width: 520px) {
+  header { padding-inline: 9px; }
+  main { padding-inline: 7px; }
+  .controls { gap: 5px; }
+  .controls button, .controls select { padding-inline: 8px; font-size: 14px; }
+  .track, .team { padding-inline: 6px; }
+  .ruler-quarter { display: none; }
+  .teams { gap: 7px; }
+  .team h2, .score { font-size: 13px; }
+  .team-head { align-items: flex-start; flex-direction: column; gap: 3px; }
+  .team-identity { gap: 4px; }
+  .pad { gap: 5px; }
+}
+@media (max-height: 680px) and (orientation: landscape) {
+  header { padding-top: 7px; }
+  h1 { font-size: 26px; }
+  header p { display: none; }
+  main { padding-top: 8px; }
+  .track { padding-block: 6px 3px; }
+  .lane { height: 51px; }
+  .runner-icon { height: 31px; width: 34px; font-size: 21px; }
+  .teams { margin-top: 8px; }
+  .team { padding-block: 5px 8px; }
+  .equation { font-size: clamp(23px, 5vh, 38px); margin-top: 0; }
+  .feedback { height: 22px; }
+  .pad button { min-height: 44px; }
+  .pad { gap: 5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .runner { transition: none; }
+  .runner.moving .runner-body, .runner.moving .runner-body::before,
+  .runner.moving .runner-body::after, .track.celebrating .confetti i { animation: none; }
+  .runner.retrying .runner-body, .answer.retrying { animation: none; }
+  .pad button:active { transform: none; }
+}
 </style>
 </head>
 <body>
 <header>
   <div class="bar">
-    <div><h1>数学冲刺赛</h1><p>每答对一题跑 10 米，先到 100 米获胜。</p></div>
+    <div><h1><span aria-hidden="true">🌈</span> 动物花园跑跑赛</h1><p>答对一题，往前跳 10 米！</p></div>
     <div class="controls">
       <select id="difficulty" aria-label="题目范围">
         <option value="10">10 以内</option>
@@ -51,13 +206,21 @@ main{padding:14px 16px 16px}.track{border-radius:18px;background:var(--track);co
 </header>
 <main>
   <section class="track" aria-label="双队跑道">
-    <div class="track-head"><h2>100 米跑道</h2><span class="clock" id="clock" aria-label="用时">00:00</span></div>
-    <div class="ruler" aria-hidden="true"><span>0 m</span><span>25 m</span><span>50 m</span><span>75 m</span><span>100 m</span></div>
-    <div class="lanes" aria-hidden="true">
-      <div class="finish"></div>
-      <div class="lane"><div class="runner red"><span class="runner-icon">🐱</span><span class="runner-label">红队</span></div></div>
-      <div class="lane"><div class="runner blue"><span class="runner-icon">🐶</span><span class="runner-label">蓝队</span></div></div>
+    <div class="track-head"><h2><span aria-hidden="true">🌷</span> 100 米花园跑道</h2><span class="clock" id="clock" aria-label="用时">00:00</span></div>
+    <div class="ruler">
+      <span class="ruler-stop"><span aria-hidden="true">🚩</span> 起点 · 0 m</span>
+      <span class="ruler-quarter" aria-hidden="true">25 m</span>
+      <span aria-hidden="true">50 m</span>
+      <span class="ruler-quarter" aria-hidden="true">75 m</span>
+      <span class="ruler-stop"><span aria-hidden="true">🏁</span> 终点 · 100 m</span>
     </div>
+    <div class="lanes" aria-hidden="true">
+      <div class="start-line"></div>
+      <div class="finish"></div>
+      <div class="lane"><div class="runner red"><span class="runner-body"><span class="runner-icon">🐱</span></span><span class="runner-label">红队</span></div></div>
+      <div class="lane"><div class="runner blue"><span class="runner-body"><span class="runner-icon">🐶</span></span><span class="runner-label">蓝队</span></div></div>
+    </div>
+    <div class="confetti" aria-hidden="true"></div>
     <p id="status" role="status">选好头像和难度，点击「开始比赛」。</p>
   </section>
   <div class="teams" id="teams"></div>
@@ -79,6 +242,18 @@ const difficulty = document.querySelector('#difficulty');
 const start = document.querySelector('#start');
 const clock = document.querySelector('#clock');
 const status = document.querySelector('#status');
+const track = document.querySelector('.track');
+const confetti = track.querySelector('.confetti');
+const confettiColors = ['#ff719e', '#ffd24f', '#52bf87', '#728bfc', '#bd6bdf'];
+for (let index = 0; index < 24; index++) {
+  const piece = document.createElement('i');
+  piece.style.setProperty('--x', `${3 + index * 4}%`);
+  piece.style.setProperty('--delay', `${(index % 5) * 55}ms`);
+  piece.style.setProperty('--drift', `${(index % 2 ? 1 : -1) * (12 + index % 7 * 8)}px`);
+  piece.style.setProperty('--color', confettiColors[index % confettiColors.length]);
+  confetti.append(piece);
+}
+
 const avatars = [
   ['🐱', '小猫'], ['🐶', '小狗'], ['🐰', '兔子'], ['🦊', '狐狸'],
   ['🐼', '熊猫'], ['🐸', '青蛙'], ['🐯', '老虎'], ['🐵', '猴子']
@@ -157,6 +332,7 @@ function playSound(name) {
     }
     if (audio.state !== 'running') audio.resume().catch(() => {});
     const now = audio.currentTime;
+    const peak = name === 'correct' ? .16 : .065;
     for (const [frequency, delay, duration] of melodies[name]) {
       const time = now + delay;
       const tone = audio.createOscillator();
@@ -164,7 +340,7 @@ function playSound(name) {
       tone.type = 'triangle';
       tone.frequency.value = frequency;
       volume.gain.setValueAtTime(.001, time);
-      volume.gain.exponentialRampToValueAtTime(.065, time + .016);
+      volume.gain.exponentialRampToValueAtTime(peak, time + .016);
       volume.gain.exponentialRampToValueAtTime(.001, time + duration);
       tone.connect(volume);
       volume.connect(soundOutput);
@@ -180,26 +356,66 @@ function playSound(name) {
   }
 }
 
-let active = false;
+function clearRetry(team) {
+  team.answer.classList.remove('retrying');
+  team.runner.classList.remove('retrying');
+}
+
+let raceState = 'ready';
 let timer;
 let startedAt;
 let limit = 10;
 let questions = [];
 
-const questionSets = {
-  10: [
-    [3, '+', 1], [7, '−', 2], [2, '+', 6], [9, '−', 4], [5, '+', 5],
-    [8, '−', 8], [4, '+', 3], [10, '−', 6], [1, '+', 8], [6, '−', 3]
-  ],
-  20: [
-    [7, '+', 6], [14, '−', 5], [8, '+', 9], [16, '−', 7], [12, '+', 8],
-    [13, '−', 13], [9, '+', 5], [20, '−', 6], [6, '+', 12], [17, '−', 8]
-  ],
-  100: [
-    [24, '+', 17], [63, '−', 28], [36, '+', 49], [82, '−', 37], [58, '+', 42],
-    [76, '−', 76], [45, '+', 19], [100, '−', 46], [27, '+', 56], [91, '−', 34]
-  ]
-};
+function sampleQuestions(pool, count) {
+  for (let index = 0; index < count; index++) {
+    const pick = index + Math.floor(Math.random() * (pool.length - index));
+    [pool[index], pool[pick]] = [pool[pick], pool[index]];
+  }
+  return pool.slice(0, count);
+}
+
+const lastOpeners = new Map();
+
+function drawQuestions(maximum) {
+  const additions = [];
+  const subtractions = [];
+  for (let left = 1; left <= maximum; left++) {
+    // Count 3 + 2 and 2 + 3 as the same question.
+    for (let right = 1; right <= left && left + right <= maximum; right++) {
+      additions.push([left, '+', right]);
+    }
+    for (let right = 1; right <= left; right++) {
+      subtractions.push([left, '−', right]);
+    }
+  }
+  const round = [
+    ...sampleQuestions(additions, 5),
+    ...sampleQuestions(subtractions, 5)
+  ];
+  const shuffled = sampleQuestions(round, round.length);
+  const storageKey = `math-sprint:last-opener:${maximum}`;
+  let previous = lastOpeners.get(maximum);
+  try {
+    previous ??= window.localStorage.getItem(storageKey);
+  } catch {
+    // In-memory tracking also works when storage is disabled.
+  }
+
+  if (shuffled[0].join(' ') === previous) {
+    const pick = 1 + Math.floor(Math.random() * (shuffled.length - 1));
+    [shuffled[0], shuffled[pick]] = [shuffled[pick], shuffled[0]];
+  }
+
+  const opener = shuffled[0].join(' ');
+  lastOpeners.set(maximum, opener);
+  try {
+    window.localStorage.setItem(storageKey, opener);
+  } catch {
+    // Local files and private browsing may restrict storage.
+  }
+  return shuffled;
+}
 
 function showQuestion(team) {
   const [left, operator, right] = questions[team.progress];
@@ -210,6 +426,12 @@ function showQuestion(team) {
 }
 
 function showProgress(team) {
+  team.runner.classList.remove('moving');
+  if (team.progress > 0) {
+    // Restart the hop even if the next answer arrives before it ends.
+    void team.runner.offsetWidth;
+    team.runner.classList.add('moving');
+  }
   team.runner.style.setProperty('--position', `${team.progress * 10}%`);
   team.score.textContent = `${team.progress} / 10 题`;
 }
@@ -220,16 +442,41 @@ function updateClock() {
   clock.textContent = `${pad(Math.floor(seconds / 60))}:${pad(seconds % 60)}`;
 }
 
+function prepareRace() {
+  raceState = 'ready';
+  clearInterval(timer);
+  clock.textContent = '00:00';
+  difficulty.disabled = false;
+  start.textContent = '开始比赛';
+  status.classList.remove('won');
+  track.classList.remove('celebrating');
+  status.textContent = '选好头像和难度，点击「开始比赛」。';
+  for (const team of teams) {
+    clearRetry(team);
+    team.avatarSelect.disabled = false;
+    team.runner.classList.remove('champion');
+    team.progress = 0;
+    team.input = '';
+    team.question.textContent = '— + — =';
+    team.answer.textContent = '?';
+    team.feedback.textContent = '';
+    showProgress(team);
+    team.buttons.forEach(button => { button.disabled = true; });
+  }
+}
+
 function beginRace() {
   clearInterval(timer);
-  active = true;
+  raceState = 'racing';
   limit = Number(difficulty.value);
-  questions = questionSets[limit];
+  questions = drawQuestions(limit);
   difficulty.disabled = true;
   start.textContent = '重新开始';
   status.classList.remove('won');
-  status.textContent = '比赛开始！';
+  track.classList.remove('celebrating');
+  status.textContent = '准备好啦，小动物出发！';
   for (const team of teams) {
+    clearRetry(team);
     team.avatarSelect.disabled = true;
     team.runner.classList.remove('champion');
     team.progress = 0;
@@ -244,24 +491,36 @@ function beginRace() {
   playSound('start');
 }
 
-function finishRace(winner) {
-  active = false;
+function finishTeam(team) {
+  const other = teams.find(entry => entry !== team);
+  team.buttons.forEach(button => { button.disabled = true; });
+  team.input = '';
+  track.classList.remove('celebrating');
+  void track.offsetWidth;
+  track.classList.add('celebrating');
+  playSound('win');
+
+  if (other.progress < questions.length) {
+    team.runner.classList.add('champion');
+    team.feedback.textContent = '🏆 第一名！';
+    status.textContent = `🏆 ${team.name}第一名！${other.name}继续加油！`;
+    status.classList.add('won');
+    if (keyboardTeam === team) keyboardTeam = other;
+    return;
+  }
+
+  team.feedback.textContent = '🎉 也到终点啦！';
+  status.textContent = `🎉 两队都跑完啦！${other.name}第一名！`;
+  raceState = 'finished';
   clearInterval(timer);
   updateClock();
-  for (const team of teams) {
-    team.avatarSelect.disabled = false;
-    team.buttons.forEach(button => { button.disabled = true; });
-  }
+  for (const entry of teams) entry.avatarSelect.disabled = false;
   difficulty.disabled = false;
   start.textContent = '再来一局';
-  status.textContent = `🏆 恭喜${winner.name}！率先到达 100 米！`;
-  winner.runner.classList.add('champion');
-  playSound('win');
-  status.classList.add('won');
 }
 
 function play(team, key) {
-  if (!active) return;
+  if (raceState !== 'racing' || team.progress >= questions.length) return;
   if (key === 'submit') {
     if (!team.input) {
       team.feedback.textContent = '请先输入答案';
@@ -270,20 +529,26 @@ function play(team, key) {
     if (Number(team.input) !== team.solution) {
       team.input = '';
       team.answer.textContent = '?';
-      team.feedback.textContent = '再试一次';
+      team.feedback.textContent = '再试一次 💛';
+      clearRetry(team);
+      team.runner.classList.remove('moving');
+      void team.answer.offsetWidth;
+      team.answer.classList.add('retrying');
+      team.runner.classList.add('retrying');
       playSound('retry');
       return;
     }
     team.progress++;
     showProgress(team);
-    team.feedback.textContent = '答对！前进 10 米';
-    if (team.progress === questions.length) finishRace(team);
+    team.feedback.textContent = '答对啦！跳 10 米 ⭐';
+    if (team.progress === questions.length) finishTeam(team);
     else {
       showQuestion(team);
       playSound('correct');
     }
     return;
   }
+  clearRetry(team);
   if (key === 'clear') team.input = '';
   else if (key === 'backspace') team.input = team.input.slice(0, -1);
   else if (team.input.length < String(limit).length) {
@@ -302,8 +567,9 @@ for (const team of teams) {
     }
     button.addEventListener('touchstart', event => {
       event.preventDefault(); // Handle each touch directly and suppress its synthetic click.
-      press();
+      if (button.dataset.key !== 'submit') press();
     }, {passive: false});
+    if (button.dataset.key === 'submit') button.addEventListener('touchend', press);
     button.addEventListener('click', () => {
       keyboardTeam = team;
       press();
@@ -311,12 +577,16 @@ for (const team of teams) {
   }
 }
 start.addEventListener('click', event => {
+  if (raceState !== 'ready') {
+    prepareRace();
+    return;
+  }
   beginRace();
   keyboardTeam = teams[0];
   if (event.detail === 0) keyboardTeam.buttons[0].focus({preventScroll:true});
 });
 document.addEventListener('keydown', event => {
-  if (!active || event.altKey || event.metaKey || event.ctrlKey) return;
+  if (raceState !== 'racing' || event.altKey || event.metaKey || event.ctrlKey) return;
   if (event.target === difficulty || (event.target === start && event.key === 'Enter' && !keyboardTeam.input)) return;
   const key = {Enter:'submit', Backspace:'backspace', Escape:'clear'}[event.key] ?? event.key;
   if (!/^[0-9]$/.test(key) && !['submit','backspace','clear'].includes(key)) return;
